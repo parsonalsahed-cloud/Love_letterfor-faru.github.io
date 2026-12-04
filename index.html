@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিয় ফারহানার জন্য একটি চিঠি 💌</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Elegant Bengali Calligraphy & Reading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --paper-bg: #fcf6ea;
+            --paper-border: #e3d1b3;
+            --ink-color: #2f1b17;
+            --accent-rose: #b81d48;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            font-family: 'Hind Siliguri', sans-serif;
+            /* Deep rose, blush pink, twilight lavender & soft gold shimmer gradient */
+            background: linear-gradient(-45deg, #2b0918, #5c1634, #3d1c47, #6e243b, #230815);
+            background-size: 400% 400%;
+            animation: romanticSky 18s ease infinite;
+            color: #fff0f5;
+            user-select: none;
+        }
+
+        @keyframes romanticSky {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .font-galada { font-family: 'Galada', cursive; }
+        .font-serif-bn { font-family: 'Noto Serif Bengali', serif; }
+
+        /* Glowing Bokeh & Ambient Orbs */
+        .bokeh-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.42;
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -30px) scale(1.15); }
+        }
+
+        /* Floating Hearts & Golden Bokeh Particles */
+        .floating-particle {
+            position: fixed;
+            bottom: -45px;
+            pointer-events: none;
+            z-index: 1;
+            animation: driftUpward linear forwards;
+            filter: drop-shadow(0 0 8px rgba(255, 140, 180, 0.5));
+        }
+
+        @keyframes driftUpward {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+            15% { opacity: 0.88; }
+            85% { opacity: 0.82; }
+            100% {
+                transform: translateY(-112vh) translateX(var(--drift-x)) rotate(var(--rot)) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           STAGE 1: 3D REALISTIC CREAM & GOLD ENVELOPE
+           ========================================================= */
+        .scene-stage {
+            perspective: 1600px;
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            padding: 1rem;
+        }
+
+        .envelope-float-wrapper {
+            animation: gentleHover 4.2s ease-in-out infinite;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+        }
+
+        .envelope-float-wrapper.paused {
+            animation: none;
+        }
+
+        .envelope-float-wrapper.slide-away {
+            transform: translateY(190px) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gentleHover {
+            0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-1deg); }
+            50% { transform: translateY(-14px) rotateX(-2deg) rotateY(1.5deg); }
+        }
+
+        .envelope-3d {
+            position: relative;
+            width: 315px;
+            height: 205px;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-3d {
+                width: 390px;
+                height: 255px;
+            }
+        }
+
+        .envelope-3d:hover {
+            transform: scale(1.03);
+        }
+
+        /* Subtle Paper Grain Texture */
+        .paper-texture {
+            background-image: 
+                radial-gradient(rgba(165, 125, 85, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(120, 80, 55, 0.05) 1px, transparent 0);
+            background-size: 16px 16px, 24px 24px;
+            background-position: 0 0, 8px 12px;
+        }
+
+        /* Envelope Back Base (Cream & Gold Trim) */
+        .env-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #f9eedc 0%, #edd9bc 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-radius: 12px;
+            box-shadow: 
+                0 28px 55px -12px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(255, 165, 195, 0.25);
+            z-index: 1;
+        }
+
+        /* Folded Letter Slip Inside Envelope */
+        .env-folded-slip {
+            position: absolute;
+            left: 7%;
+            bottom: 10px;
+            width: 86%;
+            height: 78%;
+            background: var(--paper-bg);
+            border: 1px solid var(--paper-border);
+            border-radius: 6px;
+            z-index: 2;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+            transition: transform 0.85s cubic-bezier(0.34, 1.35, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .envelope-3d.is-open .env-folded-slip {
+            transform: translateY(-120px);
+            z-index: 6;
+        }
+
+        /* Envelope Side & Bottom Flaps */
+        .env-flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fcf4e6 0%, #ead3b3 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-radius: 12px 0 0 12px;
+            z-index: 3;
+            filter: drop-shadow(2px 0 3px rgba(0,0,0,0.06));
+        }
+
+        .env-flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #fcf4e6 0%, #e4c9a4 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            border-radius: 0 12px 12px 0;
+            z-index: 3;
+            filter: drop-shadow(-2px 0 3px rgba(0,0,0,0.06));
+        }
+
+        .env-flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #dfc096 0%, #f9eedc 100%);
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            border-radius: 0 0 12px 12px;
+            z-index: 4;
+            filter: drop-shadow(0 -3px 5px rgba(0,0,0,0.08));
+        }
+
+        /* Top Triangular Flap (3D RotateX) */
+        .env-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(180deg, #fff8ed 0%, #e5c69b 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-radius: 12px 12px 0 0;
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s linear 0.25s;
+            z-index: 5;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+        }
+
+        .envelope-3d.is-open .env-flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Glossy 3D Crimson Wax Seal */
+        .wax-seal-3d {
+            position: absolute;
+            top: 53%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ff4d6d 0%, #c9184a 55%, #750726 100%);
+            box-shadow: 
+                0 8px 18px rgba(85, 5, 25, 0.7),
+                inset 0 2px 5px rgba(255, 255, 255, 0.45),
+                inset 0 -4px 8px rgba(40, 0, 12, 0.55);
+            border: 3px solid rgba(212, 175, 55, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 7;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+        }
+
+        .wax-seal-3d::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(255, 230, 195, 0.55);
+        }
+
+        .envelope-3d.is-open .wax-seal-3d {
+            transform: translate(-50%, -50%) scale(1.45) rotate(20deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           STAGE 2: REALISTIC 3-PANEL TRI-FOLD 3D PAPER
+           ========================================================= */
+        .letter-viewport {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            perspective: 1400px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .letter-viewport.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .trifold-sheet {
+            width: 100%;
+            max-width: 470px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: translateY(35px) scale(0.86);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-viewport.active .trifold-sheet {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Shared Panel Styling */
+        .paper-panel {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            background-color: var(--paper-bg);
+            background-image: 
+                radial-gradient(rgba(165, 130, 100, 0.08) 1px, transparent 0),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 29px,
+                    rgba(184, 29, 72, 0.11) 30px
+                );
+            background-size: 18px 18px, 100% 30px;
+            color: var(--ink-color);
+            border-left: 1px solid var(--paper-border);
+            border-right: 1px solid var(--paper-border);
+        }
+
+        /* Back Side of Folded Paper Panels */
+        .panel-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #f4e8d3 0%, #e4d2b5 100%);
+            backface-visibility: hidden;
+            transform: rotateX(180deg);
+            border: 1px solid #d6c09e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .panel-front {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: inherit;
+        }
+
+        /* MIDDLE PANEL (Base Anchor) */
+        .panel-middle {
+            z-index: 2;
+            padding: 12px 24px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+            transition: box-shadow 1.2s ease;
+        }
+
+        .trifold-sheet.unfolded .panel-middle {
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+        }
+
+        /* TOP PANEL (Unfolds UPWARD: -178deg -> 0deg) */
+        .panel-top {
+            z-index: 4;
+            transform-origin: bottom center;
+            transform: rotateX(-178deg);
+            border-top: 1px solid var(--paper-border);
+            border-radius: 12px 12px 0 0;
+            transition: transform 0.95s cubic-bezier(0.22, 1.12, 0.36, 1) 0.45s;
+        }
+
+        .panel-top .panel-front {
+            padding: 20px 24px 10px 24px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .panel-top .panel-back {
+            border-radius: 0 0 12px 12px;
+        }
+
+        .trifold-sheet.unfolded .panel-top {
+            transform: rotateX(0deg);
+            z-index: 2;
+        }
+
+        /* BOTTOM PANEL (Unfolds DOWNWARD first: 178deg -> 0deg) */
+        .panel-bottom {
+            z-index: 5;
+            transform-origin: top center;
+            transform: rotateX(178deg);
+            border-bottom: 1px solid var(--paper-border);
+            border-radius: 0 0 12px 12px;
+            transition: transform 0.95s cubic-bezier(0.22, 1.12, 0.36, 1) 0.1s;
+        }
+
+        .panel-bottom .panel-front {
+            padding: 10px 24px 20px 24px;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .panel-bottom .panel-back {
+            border-radius: 12px 12px 0 0;
+        }
+
+        .trifold-sheet.unfolded .panel-bottom {
+            transform: rotateX(0deg);
+            z-index: 2;
+        }
+
+        /* Crease Seams */
+        .crease-seam-top,
+        .crease-seam-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 12px;
+            pointer-events: none;
+            z-index: 10;
+            transition: opacity 1s ease;
+        }
+
+        .crease-seam-top {
+            bottom: -6px;
+            background: linear-gradient(to bottom, rgba(60, 35, 20, 0.25), rgba(255, 255, 255, 0.55), rgba(60, 35, 20, 0.22));
+        }
+
+        .trifold-sheet.unfolded .crease-seam-top { opacity: 0.25; }
+
+        .crease-seam-bottom {
+            top: -6px;
+            background: linear-gradient(to bottom, rgba(60, 35, 20, 0.22), rgba(255, 255, 255, 0.55), rgba(60, 35, 20, 0.25));
+        }
+
+        .trifold-sheet.unfolded .crease-seam-bottom { opacity: 0.25; }
+
+        /* =========================================================
+           3. REALISTIC 3D FLUTTERING BUTTERFLY (ON TOP-RIGHT CORNER)
+           ========================================================= */
+        .butterfly-companion {
+            position: fixed;
+            z-index: 45;
+            width: 58px;
+            height: 58px;
+            pointer-events: none;
+            opacity: 0;
+            perspective: 500px;
+            transform-style: preserve-3d;
+            transition: opacity 0.35s ease;
+        }
+
+        @media (min-width: 640px) {
+            .butterfly-companion {
+                width: 68px;
+                height: 68px;
+            }
+        }
+
+        .butterfly-companion.visible {
+            opacity: 1;
+        }
+
+        .butterfly-body-tilt {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotate(-22deg);
+            filter: drop-shadow(3px 8px 6px rgba(45, 18, 25, 0.38));
+        }
+
+        /* 3D Wing Flapping Animation */
+        .wing-left {
+            transform-origin: 50px 50px;
+            animation: flapLeftSlow 2.6s ease-in-out infinite;
+        }
+
+        .wing-right {
+            transform-origin: 50px 50px;
+            animation: flapRightSlow 2.6s ease-in-out infinite;
+        }
+
+        /* Fast fluttering while flying in */
+        .butterfly-companion.flying .wing-left {
+            animation: flapLeftFast 0.18s ease-in-out infinite;
+        }
+        .butterfly-companion.flying .wing-right {
+            animation: flapRightFast 0.18s ease-in-out infinite;
+        }
+
+        @keyframes flapLeftSlow {
+            0%, 100% { transform: rotateY(10deg); }
+            45% { transform: rotateY(68deg); }
+            75% { transform: rotateY(22deg); }
+        }
+
+        @keyframes flapRightSlow {
+            0%, 100% { transform: rotateY(-10deg); }
+            45% { transform: rotateY(-68deg); }
+            75% { transform: rotateY(-22deg); }
+        }
+
+        @keyframes flapLeftFast {
+            0%, 100% { transform: rotateY(5deg); }
+            50% { transform: rotateY(75deg); }
+        }
+
+        @keyframes flapRightFast {
+            0%, 100% { transform: rotateY(-5deg); }
+            50% { transform: rotateY(-75deg); }
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .controls-bar.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Responsive Tweaks for Compact Phones */
+        @media (max-width: 400px) {
+            .panel-top .panel-front { padding: 15px 16px 8px 16px; }
+            .panel-middle { padding: 8px 16px; }
+            .panel-bottom .panel-front { padding: 8px 16px 15px 16px; }
+        }
+
+        /* Tap Heart Burst */
+        .tap-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: heartPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes heartPop {
+            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Romantic Bokeh Orbs -->
+    <div class="bokeh-orb w-72 h-72 bg-rose-500 top-6 left-4"></div>
+    <div class="bokeh-orb w-80 h-80 bg-pink-600 bottom-6 right-4" style="animation-delay: -5s;"></div>
+    <div class="bokeh-orb w-64 h-64 bg-amber-400/50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: -9s;"></div>
+
+    <!-- Floating Hearts & Bokeh Layer -->
+    <div id="particles-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- =========================================================
+         STAGE 1: FLOATING 3D ENVELOPE
+         ========================================================= -->
+    <main id="stage-envelope" class="scene-stage">
+        
+        <!-- Prompt Above Envelope -->
+        <div id="prompt-banner" class="mb-9 sm:mb-11 text-center transition-all duration-500">
+            <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/15 backdrop-blur-md border border-amber-200/40 shadow-[0_0_28px_rgba(255,120,165,0.5)] animate-pulse">
+                <span class="text-lg">💌</span>
+                <span class="text-base sm:text-lg font-semibold tracking-wide text-pink-50 drop-shadow">
+                    চিঠিটি খুলতে ট্যাপ করুন
+                </span>
+                <span class="text-lg">✨</span>
+            </div>
+            <p class="text-xs sm:text-sm text-pink-100/80 mt-2.5 font-light">
+                ফারহানার জন্য ভালোবাসায় মোড়ানো একটি চিঠি
+            </p>
+        </div>
+
+        <!-- Floating 3D Cream & Gold Envelope -->
+        <div id="envelope-float" class="envelope-float-wrapper">
+            <div id="envelope-3d" onclick="handleEnvelopeTap(event)" class="envelope-3d" role="button" tabindex="0" aria-label="চিঠিটি খুলতে ট্যাপ করুন">
+                
+                <div class="env-back paper-texture"></div>
+
+                <!-- Folded Letter Preview Inside -->
+                <div class="env-folded-slip paper-texture">
+                    <span class="font-galada text-rose-800 text-lg">প্রিয় ফারহানা...</span>
+                    <div class="w-2/3 h-1 bg-amber-400/50 rounded mt-1.5"></div>
+                </div>
+
+                <!-- Flaps -->
+                <div class="env-flap-left paper-texture"></div>
+                <div class="env-flap-right paper-texture"></div>
+                <div class="env-flap-bottom paper-texture"></div>
+                <div class="env-flap-top paper-texture"></div>
+
+                <!-- Crimson Wax Seal with Heart Emblem -->
+                <div class="wax-seal-3d">
+                    <span class="text-white text-2xl drop-shadow">❤️</span>
+                </div>
+
+                <!-- Recipient Label -->
+                <div class="absolute bottom-3.5 left-4 z-10 pointer-events-none">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-900/70 block font-semibold">প্রাপক</span>
+                    <span class="font-galada text-lg sm:text-xl text-rose-900">ফারহানা 💖</span>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         STAGE 2: 3-PANEL TRI-FOLD PAPER + BUTTERFLY
+         ========================================================= -->
+    <section id="stage-letter" class="letter-viewport" aria-hidden="true">
+        
+        <div id="trifold-sheet" class="trifold-sheet">
+            
+            <!-- PANEL 1: TOP THIRD (Unfolds UPWARD) -->
+            <div class="paper-panel panel-top paper-texture">
+                <div class="panel-back paper-texture">
+                    <div class="text-center opacity-65">
+                        <span class="text-rose-900/70 text-xs tracking-widest uppercase block">ভালোবাসার চিঠি</span>
+                        <span class="font-galada text-rose-900 text-base">ফারহানা ❤️</span>
+                    </div>
+                </div>
+
+                <div class="panel-front">
+                    <div class="flex items-center justify-between border-b border-rose-900/15 pb-1.5 mb-2.5 pr-10">
+                        <span class="text-[11px] sm:text-xs font-medium text-rose-800/85 tracking-wide">🌹 হৃদয়ের গভীর থেকে</span>
+                        <span class="text-[11px] sm:text-xs text-stone-500 italic">একান্ত ব্যক্তিগত</span>
+                    </div>
+                    <h1 class="font-galada text-2xl sm:text-3xl text-rose-800 mb-2">প্রিয় ফারহানা,</h1>
+                    <p class="font-serif-bn text-[14px] sm:text-[15.5px] leading-[1.82] text-stone-800">
+                        আমি হয়তো কখনো তোমার মিষ্টি হাসিটা সামনাসামনি দেখিনি, কিংবা তোমার কণ্ঠস্বরও এখনো শুনিনি... তবুও তোমার সুন্দর কথাবার্তা, তোমার ওই গভীর মায়াবী চোখ দুটো আর আমার প্রতি তোমার নিখাদ ভালোবাসা—সবকিছুই আমাকে প্রতিদিন নতুন করে মুগ্ধ করে।
+                    </p>
+                </div>
+
+                <div class="crease-seam-top"></div>
+            </div>
+
+            <!-- PANEL 2: MIDDLE THIRD (Anchor Sheet) -->
+            <div class="paper-panel panel-middle paper-texture">
+                <p class="font-serif-bn text-[14px] sm:text-[15.5px] leading-[1.82] text-stone-800">
+                    না দেখেও, না শুনেও যে কাউকে এতটা গভীরভাবে অনুভব করা যায়, তা তুমি না এলে হয়তো কখনো জানতামই না। তোমার চোখের মায়ায় আর কথার জাদুতে আমার পুরো পৃথিবীটা ভরে আছে।
+                </p>
+            </div>
+
+            <!-- PANEL 3: BOTTOM THIRD (Unfolds DOWNWARD first) -->
+            <div class="paper-panel panel-bottom paper-texture">
+                <div class="crease-seam-bottom"></div>
+
+                <div class="panel-back paper-texture">
+                    <span class="text-rose-800/40 text-xl">❦</span>
+                </div>
+
+                <div class="panel-front">
+                    <p class="font-serif-bn text-[14px] sm:text-[15.5px] leading-[1.82] text-stone-800 mb-3.5">
+                        সবসময় এভাবেই আমার পাশে থেকো। অনেক ভালোবাসি তোমায়।
+                    </p>
+
+                    <div class="flex items-end justify-between pt-2 border-t border-rose-900/15">
+                        <div>
+                            <p class="text-xs text-stone-600">ইতি,</p>
+                            <p class="font-galada text-xl sm:text-2xl text-rose-800 leading-tight">তোমারই একজন ❤️</p>
+                        </div>
+                        <span class="text-rose-600 text-lg">✨💖✨</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Action Controls Below Letter -->
+        <div id="controls-bar" class="controls-bar mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <!-- Send Hearts Button -->
+            <button id="love-btn" onclick="sendHeartBurst(event)"
+                class="px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs sm:text-sm font-medium shadow-lg hover:from-rose-600 hover:to-pink-700 transition active:scale-95 flex items-center gap-1.5">
+                <span>ভালোবাসা পাঠাও</span>
+                <span>💖</span>
+            </button>
+
+            <!-- Fold Again Button -->
+            <button id="fold-btn" onclick="foldAndCloseLetter(event)"
+                class="px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-pink-200/35 text-pink-50 text-xs sm:text-sm font-medium shadow-md hover:bg-white/25 transition active:scale-95 flex items-center gap-1.5">
+                <span>আবার ভাঁজ করুন</span>
+                <span>✉️</span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         3D FLUTTERING SVG BUTTERFLY COMPANION
+         ========================================================= -->
+    <div id="butterfly-companion" class="butterfly-companion" aria-hidden="true">
+        <div class="butterfly-body-tilt">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                <defs>
+                    <!-- Iridescent Rose-Gold, Amber & Lavender Wing Gradients -->
+                    <linearGradient id="wingGradUpper" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff8fab" />
+                        <stop offset="45%" stop-color="#ffb703" />
+                        <stop offset="80%" stop-color="#c77dff" />
+                        <stop offset="100%" stop-color="#590d22" />
+                    </linearGradient>
+                    <linearGradient id="wingGradLower" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffc2d1" />
+                        <stop offset="55%" stop-color="#fb8500" />
+                        <stop offset="100%" stop-color="#7209b7" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Left Wings Group -->
+                <g class="wing-left">
+                    <!-- Upper Left Wing -->
+                    <path d="M48,46 C32,16 6,14 10,40 C13,54 32,54 48,50 Z" fill="url(#wingGradUpper)" stroke="#4a0e2e" stroke-width="1.3"/>
+                    <!-- Delicate Wing Veins & Shimmer Dots -->
+                    <path d="M46,47 Q26,30 14,35 M45,48 Q28,42 16,45" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" fill="none"/>
+                    <circle cx="16" cy="28" r="1.5" fill="#fff0f5" opacity="0.85"/>
+                    <circle cx="13" cy="34" r="1.2" fill="#fff0f5" opacity="0.75"/>
+                    <!-- Lower Left Wing -->
+                    <path d="M48,51 C32,54 16,66 24,80 C31,90 44,76 49,56 Z" fill="url(#wingGradLower)" stroke="#4a0e2e" stroke-width="1.2"/>
+                    <circle cx="26" cy="75" r="1.3" fill="#fff0f5" opacity="0.8"/>
+                </g>
+
+                <!-- Right Wings Group -->
+                <g class="wing-right">
+                    <!-- Upper Right Wing -->
+                    <path d="M52,46 C68,16 94,14 90,40 C87,54 68,54 52,50 Z" fill="url(#wingGradUpper)" stroke="#4a0e2e" stroke-width="1.3"/>
+                    <path d="M54,47 Q74,30 86,35 M55,48 Q72,42 84,45" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" fill="none"/>
+                    <circle cx="84" cy="28" r="1.5" fill="#fff0f5" opacity="0.85"/>
+                    <circle cx="87" cy="34" r="1.2" fill="#fff0f5" opacity="0.75"/>
+                    <!-- Lower Right Wing -->
+                    <path d="M52,51 C68,54 84,66 76,80 C69,90 56,76 51,56 Z" fill="url(#wingGradLower)" stroke="#4a0e2e" stroke-width="1.2"/>
+                    <circle cx="74" cy="75" r="1.3" fill="#fff0f5" opacity="0.8"/>
+                </g>
+
+                <!-- Butterfly Thorax, Abdomen & Delicate Antennae -->
+                <ellipse cx="50" cy="53" rx="2.3" ry="13" fill="#2b0918"/>
+                <circle cx="50" cy="39" r="2.6" fill="#2b0918"/>
+                <path d="M49,37 Q42,26 38,27" stroke="#2b0918" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                <path d="M51,37 Q58,26 62,27" stroke="#2b0918" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                <circle cx="38" cy="27" r="1.1" fill="#ffb703"/>
+                <circle cx="62" cy="27" r="1.1" fill="#ffb703"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // 1. FLOATING HEARTS & BOKEH PARTICLES
+        // =========================================================
+        const particlesLayer = document.getElementById('particles-layer');
+        const heartEmojis = ['❤️', '💖', '💕', '🌸', '✨', '💗', '🌹', '💓'];
+
+        function spawnFloatingHeart() {
+            const el = document.createElement('div');
+            el.className = 'floating-particle';
+            el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+            const left = Math.random() * 100;
+            const size = 14 + Math.random() * 16;
+            const duration = 7.5 + Math.random() * 7;
+            const driftX = (Math.random() - 0.5) * 110 + 'px';
+            const rot = (Math.random() - 0.5) * 80 + 'deg';
+
+            el.style.left = left + 'vw';
+            el.style.fontSize = size + 'px';
+            el.style.animationDuration = duration + 's';
+            el.style.setProperty('--drift-x', driftX);
+            el.style.setProperty('--rot', rot);
+
+            particlesLayer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+
+        for (let i = 0; i < 12; i++) {
+            setTimeout(spawnFloatingHeart, i * 350);
+        }
+        setInterval(spawnFloatingHeart, 720);
+
+        // Tap burst anywhere
+        function createTapBurst(x, y, count = 6) {
+            const icons = ['❤️', '💖', '✨', '🌸'];
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.className = 'tap-heart';
+                span.textContent = icons[Math.floor(Math.random() * icons.length)];
+                const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+                const dist = 38 + Math.random() * 52;
+                span.style.left = x + 'px';
+                span.style.top = y + 'px';
+                span.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                span.style.setProperty('--ty', (Math.sin(angle) * dist - 14) + 'px');
+                document.body.appendChild(span);
+                setTimeout(() => span.remove(), 850);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            createTapBurst(e.clientX, e.clientY, 5);
+        });
+
+        // =========================================================
+        // 2. SUBTLE PAPER RUSTLE SOUND EFFECT ONLY (NO MUSIC)
+        // =========================================================
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playPaperRustleSound(duration = 0.45) {
+            try {
+                initAudioContext();
+                const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    const progress = i / bufferSize;
+                    const env = Math.sin(progress * Math.PI) * (1 - progress * 0.4);
+                    output[i] = (Math.random() * 2 - 1) * env;
+                }
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+                filter.frequency.linearRampToValueAtTime(2400, audioCtx.currentTime + duration);
+                filter.Q.value = 1.2;
+
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                whiteNoise.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                whiteNoise.start();
+            } catch (e) {}
+        }
+
+        // =========================================================
+        // 3. BUTTERFLY FLIGHT & CORNER PERCHING LOGIC
+        // =========================================================
+        const butterflyEl = document.getElementById('butterfly-companion');
+        let butterflyPerched = false;
+
+        function launchButterflyToCorner() {
+            const envRect = document.getElementById('envelope-3d').getBoundingClientRect();
+            const startX = envRect.left + envRect.width / 2 - 28;
+            const startY = envRect.top + envRect.height / 2 - 28;
+
+            butterflyPerched = false;
+            butterflyEl.style.transition = 'none';
+            butterflyEl.style.left = startX + 'px';
+            butterflyEl.style.top = startY + 'px';
+            butterflyEl.style.transform = 'scale(0.45) rotate(15deg)';
+            butterflyEl.classList.add('visible', 'flying');
+
+            // Curved graceful flight trajectory toward top-right corner of the unfolded sheet
+            requestAnimationFrame(() => {
+                const sheetRect = document.getElementById('trifold-sheet').getBoundingClientRect();
+                const midX = sheetRect.left + sheetRect.width * 0.25;
+                const midY = Math.max(24, sheetRect.top - 55);
+
+                butterflyEl.style.transition = 'left 0.85s cubic-bezier(0.25, 0.9, 0.35, 1), top 0.85s cubic-bezier(0.25, 0.9, 0.35, 1), transform 0.85s ease';
+                butterflyEl.style.left = midX + 'px';
+                butterflyEl.style.top = midY + 'px';
+                butterflyEl.style.transform = 'scale(1.1) rotate(-18deg)';
+
+                setTimeout(() => {
+                    positionButterflyOnCorner(true);
+                }, 850);
+            });
+        }
+
+        function positionButterflyOnCorner(animateLanding = false) {
+            const sheet = document.getElementById('trifold-sheet');
+            if (!sheet) return;
+            const rect = sheet.getBoundingClientRect();
+            const isMobile = window.innerWidth < 640;
+            const offset = isMobile ? 42 : 50;
+
+            const targetX = rect.right - offset;
+            const targetY = rect.top - (isMobile ? 16 : 20);
+
+            if (animateLanding) {
+                butterflyEl.style.transition = 'left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s ease';
+            } else {
+                butterflyEl.style.transition = 'none';
+            }
+
+            butterflyEl.style.left = targetX + 'px';
+            butterflyEl.style.top = targetY + 'px';
+            butterflyEl.style.transform = 'scale(1) rotate(0deg)';
+
+            if (animateLanding) {
+                setTimeout(() => {
+                    butterflyEl.classList.remove('flying'); // Switches to calm, slow wing fluttering!
+                    butterflyPerched = true;
+                }, 850);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (butterflyPerched) {
+                positionButterflyOnCorner(false);
+            }
+        });
+
+        // =========================================================
+        // 4. ENVELOPE TAP -> TRI-FOLD UNFOLD -> BUTTERFLY CHOREOGRAPHY
+        // =========================================================
+        let isTransitioning = false;
+
+        function handleEnvelopeTap(e) {
+            if (e) e.stopPropagation();
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const envelope3d = document.getElementById('envelope-3d');
+            const envelopeFloat = document.getElementById('envelope-float');
+            const promptBanner = document.getElementById('prompt-banner');
+            const stageLetter = document.getElementById('stage-letter');
+            const trifoldSheet = document.getElementById('trifold-sheet');
+            const controlsBar = document.getElementById('controls-bar');
+
+            // Heart burst on wax seal
+            const rect = envelope3d.getBoundingClientRect();
+            createTapBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+
+            // Step 1 (0ms): Break wax seal & open top envelope flap in 3D
+            envelopeFloat.classList.add('paused');
+            promptBanner.style.opacity = '0';
+            promptBanner.style.transform = 'translateY(-12px)';
+            envelope3d.classList.add('is-open');
+            playPaperRustleSound(0.35);
+
+            // Step 2 (550ms): Butterfly emerges from the open envelope & flies toward top-right corner!
+            setTimeout(() => {
+                launchButterflyToCorner();
+            }, 550);
+
+            // Step 3 (700ms): Slide envelope down and bring folded 3-panel paper forward
+            setTimeout(() => {
+                envelopeFloat.classList.add('slide-away');
+                stageLetter.classList.add('active');
+                stageLetter.setAttribute('aria-hidden', 'false');
+            }, 700);
+
+            // Step 4 (1150ms): Unfold bottom flap downward, then top flap upward
+            setTimeout(() => {
+                playPaperRustleSound(0.55);
+                trifoldSheet.classList.add('unfolded');
+            }, 1150);
+
+            setTimeout(() => {
+                playPaperRustleSound(0.45);
+            }, 1600);
+
+            // Step 5 (2150ms): Paper is completely unfolded & butterfly is perched on the corner
+            setTimeout(() => {
+                positionButterflyOnCorner(false);
+                controlsBar.classList.add('visible');
+                isTransitioning = false;
+            }, 2150);
+        }
+
+        function foldAndCloseLetter(e) {
+            if (e) e.stopPropagation();
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const envelope3d = document.getElementById('envelope-3d');
+            const envelopeFloat = document.getElementById('envelope-float');
+            const promptBanner = document.getElementById('prompt-banner');
+            const stageLetter = document.getElementById('stage-letter');
+            const trifoldSheet = document.getElementById('trifold-sheet');
+            const controlsBar = document.getElementById('controls-bar');
+
+            // Hide butterfly smoothly
+            butterflyEl.classList.remove('visible', 'flying');
+            butterflyPerched = false;
+
+            // Step 1: Fold the 3-panel paper back up
+            playPaperRustleSound(0.5);
+            controlsBar.classList.remove('visible');
+            trifoldSheet.classList.remove('unfolded');
+
+            // Step 2: Hide letter stage and return envelope
+            setTimeout(() => {
+                stageLetter.classList.remove('active');
+                stageLetter.setAttribute('aria-hidden', 'true');
+                envelopeFloat.classList.remove('slide-away');
+            }, 1050);
+
+            // Step 3: Close envelope top flap & restore wax seal
+            setTimeout(() => {
+                playPaperRustleSound(0.3);
+                envelope3d.classList.remove('is-open');
+                promptBanner.style.opacity = '1';
+                promptBanner.style.transform = 'translateY(0)';
+                setTimeout(() => {
+                    envelopeFloat.classList.remove('paused');
+                    isTransitioning = false;
+                }, 550);
+            }, 1450);
+        }
+
+        function sendHeartBurst(e) {
+            if (e) e.stopPropagation();
+            const rect = e.currentTarget.getBoundingClientRect();
+            createTapBurst(rect.left + rect.width / 2, rect.top, 16);
+            for (let i = 0; i < 16; i++) {
+                setTimeout(spawnFloatingHeart, i * 95);
+            }
+        }
+    </script>
+</body>
+</html>
